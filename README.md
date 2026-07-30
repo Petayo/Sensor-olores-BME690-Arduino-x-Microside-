@@ -2,7 +2,7 @@
 
 Este proyecto implementa un sistema de reconocimiento y clasificación de olores en tiempo real utilizando el sensor multigas de alta precisión Bosch BME690 conectado a una placa Arduino. Los datos capturados se procesan y clasifican mediante un modelo de red neuronal desarrollado en PyTorch y exportado a ONNX Runtime para inferencia ligera y rápida.
 
-## 🛠️ Arquitectura del Sistema
+- Arquitectura del Sistema
 
 1. Captura de Datos (Hardware):
    * Sensor: Bosch BME690 (Medición de resistencia de gas en Ohms, temperatura, humedad y presión atmosférica).
@@ -19,7 +19,7 @@ Este proyecto implementa un sistema de reconocimiento y clasificación de olores
    * Exportación del modelo entrenado a formato ONNX.
    * Ejecución optimizada en tiempo real mediante ONNX Runtime.
 
-## 📁 Estructura del Repositorio
+- Estructura del Repositorio
 
 * grabar_datos.py: Captura lecturas del puerto serie y genera archivos CSV.
 * entrenar_y_exportar.py: Entrena la red neuronal en PyTorch y genera el modelo ONNX.
@@ -28,7 +28,7 @@ Este proyecto implementa un sistema de reconocimiento y clasificación de olores
 * aire_limpio.csv: Dataset de muestra para aire limpio.
 * cafe.csv: Dataset de muestra con aroma de café.
 
-## 🚀 Guía de Uso
+- Guía de Uso
 
 1. Requisitos:
    pip install torch pandas numpy pyserial onnxruntime
