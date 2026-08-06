@@ -1,43 +1,42 @@
-# 👃 Clasificador de Olores en Tiempo Real (BME690 + PyTorch + ONNX)
+👃 Real-Time Odor Classifier (BME690 + PyTorch + ONNX)
 
-Este proyecto implementa un sistema de reconocimiento y clasificación de olores en tiempo real utilizando el sensor multigas de alta precisión Bosch BME690 conectado a una placa Arduino. Los datos capturados se procesan y clasifican mediante un modelo de red neuronal desarrollado en PyTorch y exportado a ONNX Runtime para inferencia ligera y rápida.
+This project implements a real-time odor recognition and classification system using the high-precision Bosch BME690 multi-gas sensor connected to an Arduino board. The captured data is processed and classified using a neural network model developed in PyTorch and exported to ONNX Runtime for lightweight and fast inference.
 
-- Arquitectura del Sistema
+System Architecture
+1. Data Acquisition (Hardware)
+Sensor: Bosch BME690 (measures gas resistance in Ohms, temperature, humidity, and atmospheric pressure).
+Microcontroller: Arduino Uno Q.
+Communication Protocol: Serial communication at 115,200 baud.
 
-1. Captura de Datos (Hardware):
-   * Sensor: Bosch BME690 (Medición de resistencia de gas en Ohms, temperatura, humedad y presión atmosférica).
-   * Microcontrolador: Arduino Uno Q.
-   * Protocolo: Comunicación serie a 115,200 baudios.
+2. Processing and Training (PyTorch)
+Inputs (4 variables): gas, temp, hum, press.
+Preprocessing: StandardScaler normalization.
+Neural Network: 3-layer Multilayer Perceptron (MLP).
+Classes:
+0 = Clean Air
+1 = Coffee
 
-2. Procesamiento y Entrenamiento (PyTorch):
-   * Entradas (4 variables): gas, temp, hum, press.
-   * Preprocesamiento: Normalización StandardScaler.
-   * Red Neuronal: Perceptrón multicapa (MLP) de 3 capas.
-   * Clases: 0 = Aire Limpio, 1 = Café.
+3. Real-Time Inference (ONNX)
+Export of the trained model to ONNX format.
+Optimized real-time execution using ONNX Runtime.
+Repository Structure
+grabar_datos.py: Captures serial port readings and generates CSV files.
+entrenar_y_exportar.py: Trains the PyTorch neural network and exports the ONNX model.
+probar_onnx_en_vivo.py: Performs real-time inference connected to the Arduino using ONNX Runtime.
+clasificador_olores_bme690.onnx: Optimized model for deployment.
+aire_limpio.csv: Sample dataset containing clean air measurements.
+cafe.csv: Sample dataset containing coffee aroma measurements.
 
-3. Inferencia en Tiempo Real (ONNX):
-   * Exportación del modelo entrenado a formato ONNX.
-   * Ejecución optimizada en tiempo real mediante ONNX Runtime.
+Usage Guide
 
-- Estructura del Repositorio
-
-* grabar_datos.py: Captura lecturas del puerto serie y genera archivos CSV.
-* entrenar_y_exportar.py: Entrena la red neuronal en PyTorch y genera el modelo ONNX.
-* probar_onnx_en_vivo.py: Inferencia en tiempo real conectada al Arduino mediante ONNX.
-* clasificador_olores_bme690.onnx: Modelo optimizado para despliegue.
-* aire_limpio.csv: Dataset de muestra para aire limpio.
-* cafe.csv: Dataset de muestra con aroma de café.
-
-- Guía de Uso
-
-1. Requisitos:
+1. Requirements:
    pip install torch pandas numpy pyserial onnxruntime
 
-2. Captura de Datos:
+2. Data collection:
    python3 grabar_datos.py
 
-3. Entrenamiento y Exportación:
+3. Training and ONNX export:
    python3 entrenar_y_exportar.py
 
-4. Prueba en Vivo:
+4. Real-time testing:
    python3 probar_onnx_en_vivo.py
